@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política Comercial v2 — Essência Miniature</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --gold:#C9A84C;--dark:#1A1814;--mid:#3D3A34;--light:#F5F3EE;
+    --green:#1A6B45;--green-bg:#EAF5EF;--green-b:#B3DDC6;
+    --blue:#1A3D6B;--blue-bg:#EEF3FA;--blue-b:#B3CAEC;
+    --amber:#92580A;--amber-bg:#FEF6E4;--amber-b:#F5D78E;
+    --red:#8B1A1A;--red-bg:#FDF0F0;--red-b:#F0B8B8;
+    --purple:#5A2D82;--border:#E2DDD5;--gray:#9E9A94;
+  }
+  body{background:var(--light);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--dark);line-height:1.6}
+  .page{max-width:800px;margin:0 auto;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+
+  /* header */
+  .page-header{background:var(--dark);padding:28px 32px 22px;display:flex;justify-content:space-between;align-items:flex-start}
+  .page-header h1{font-family:'Syne',sans-serif;font-size:20px;color:#fff;line-height:1.2}
+  .page-header h1 span{color:var(--gold)}
+  .page-header .sub{font-size:10px;color:#9E9A94;margin-top:4px}
+  .brand{text-align:right}.brand .name{font-family:'Syne',sans-serif;font-size:12px;color:var(--gold);font-weight:800}
+  .brand .ver{font-size:10px;color:#9E9A94}
+  .gold-line{height:3px;background:var(--gold)}
+
+  .body{padding:24px 32px}
+
+  /* info box */
+  .info-box{border-radius:10px;padding:14px 16px;margin-bottom:20px;border:1px solid}
+  .info-box.blue{background:var(--blue-bg);border-color:var(--blue-b);color:var(--blue)}
+  .info-box.green{background:var(--green-bg);border-color:var(--green-b);color:var(--green)}
+  .info-box.amber{background:var(--amber-bg);border-color:var(--amber-b);color:var(--amber)}
+  .info-box.red{background:var(--red-bg);border-color:var(--red-b);color:var(--red)}
+  .info-box strong{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+  .info-box p{font-size:12px;color:var(--mid)}
+
+  /* section bar */
+  .sec-bar{border-radius:7px;padding:8px 14px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+  .sec-bar span{color:#fff;font-weight:700;font-size:13px}
+  .sec-bar.blue{background:var(--blue)}
+  .sec-bar.green{background:var(--green)}
+  .sec-bar.amber{background:var(--amber)}
+  .sec-bar.red{background:var(--red)}
+  .sec-bar.purple{background:var(--purple)}
+  .sec-bar.brown{background:#6B3A1A}
+
+  ul.items{list-style:none;padding:0 0 0 4px}
+  ul.items li{padding:4px 0 4px 20px;position:relative;font-size:12.5px;color:var(--mid)}
+  ul.items li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  ul.items.red li::before{background:var(--red)}
+
+  /* tabela */
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+  th{padding:8px 6px;text-align:center;font-weight:700;font-size:11px}
+  td{padding:7px 6px;text-align:center}
+  .th-dark{background:var(--dark);color:#fff}
+  .th-gold{color:var(--gold)!important}
+  tr:nth-child(even) td{background:#F5F3EE}
+  .td-blue{color:var(--blue);font-weight:700}
+  .td-green{color:var(--green);font-weight:700}
+  .td-amber{color:var(--amber);font-weight:700}
+  .td-red{color:var(--red)}
+  .small{font-size:10px;color:var(--gray);font-weight:400;display:block}
+  table{border:1px solid var(--border)}
+  th,td{border:1px solid var(--border)}
+
+  /* scenario cards */
+  .cen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .cen-card{border-radius:12px;padding:14px;border:1.5px solid;text-align:center}
+  .cen-card.blue{background:var(--blue-bg);border-color:var(--blue-b)}
+  .cen-card.amber{background:var(--amber-bg);border-color:var(--amber-b)}
+  .cen-card.green{background:var(--green-bg);border-color:var(--green-b)}
+  .cen-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .cen-card.blue .cen-label{color:var(--blue)}
+  .cen-card.amber .cen-label{color:var(--amber)}
+  .cen-card.green .cen-label{color:var(--green)}
+  .cen-price{font-size:11px;color:var(--gray);margin-bottom:2px}
+  .cen-lucro{font-size:22px;font-family:'Syne',sans-serif;font-weight:800;line-height:1}
+  .cen-card.blue .cen-lucro{color:var(--blue)}
+  .cen-card.amber .cen-lucro{color:var(--amber)}
+  .cen-card.green .cen-lucro{color:var(--green)}
+  .cen-mg{font-size:11px;color:var(--gray);margin-bottom:8px}
+  .cen-bar{height:5px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:6px}
+  .cen-bar-fill{height:100%;border-radius:100px}
+  .cen-card.blue .cen-bar-fill{background:var(--blue)}
+  .cen-card.amber .cen-bar-fill{background:var(--amber)}
+  .cen-card.green .cen-bar-fill{background:var(--green)}
+  .cen-extra{font-size:10px;font-weight:700;color:var(--green)}
+  .cen-prazo{font-size:10px;color:var(--gray);margin-top:4px}
+
+  /* dark box */
+  .dark-box{background:var(--dark);border-radius:10px;padding:16px 18px;margin:20px 0}
+  .dark-box .title{color:var(--gold);font-weight:700;font-size:13px;margin-bottom:6px}
+  .dark-box .quote{color:#E8EAF0;font-style:italic;font-size:13px;line-height:1.7;border-left:3px solid var(--gold);padding-left:12px;margin-bottom:8px}
+  .dark-box .note{color:#9E9A94;font-size:11px}
+
+  /* recibo */
+  .recibo{background:var(--border);border-radius:10px;padding:16px;margin-top:20px}
+  .recibo strong{display:block;font-size:13px;margin-bottom:10px}
+  .recibo .linha{border-bottom:1px solid #bbb;margin:8px 0;padding-bottom:2px;font-size:12px;color:var(--mid)}
+
+  /* footer */
+  .page-footer{background:var(--dark);padding:10px 32px;display:flex;justify-content:center;align-items:center}
+  .page-footer span{font-size:10px;color:#9E9A94}
+
+  /* print */
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;max-width:100%}
+    .no-print{display:none}
+    .page-break{page-break-before:always}
+  }
+
+  /* print btn */
+  .print-btn{position:fixed;bottom:24px;right:24px;background:var(--gold);color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;border:none;padding:12px 22px;border-radius:100px;cursor:pointer;box-shadow:0 4px 16px rgba(201,168,76,.4);z-index:99}
+  .print-btn:hover{opacity:.9}
+  @media print{.print-btn{display:none}}
+  .divider{height:1px;background:var(--border);margin:20px 0}
+</style>
+</head>
+<body>
+<button class="print-btn no-print" onclick="window.print()">🖨️ Salvar / Imprimir PDF</button>
+
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <div class="page-header">
+    <div>
+      <div style="font-size:10px;color:#9E9A94;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px">Documento Interno · Representantes</div>
+      <h1>Política Comercial <span>v2</span><br>Preços &amp; Parcelamento</h1>
+      <div class="sub">Essência Miniature Collection · Atualizado 2025</div>
+    </div>
+    <div class="brand">
+      <div class="name">ESSÊNCIA MINIATURE</div>
+      <div class="ver">Política v2 · 2025</div>
+    </div>
+  </div>
+  <div class="gold-line"></div>
+
+  <div class="body">
+
+    <!-- intro -->
+    <div class="info-box blue">
+      <strong>Novo: parcelamento com acréscimo substitui a lógica de margem baixa</strong>
+      <p>Você mantém margem cheia à vista (60%) e ganha ainda mais quando parcela (75–85%). O acréscimo no parcelamento <strong>já é o seu retorno financeiro</strong> — sem abrir mão de nada.<br>
+      Custo: R$ 20,00/un · À vista: R$ 32,00/un · 2x c/juros: R$ 35,00/un · 3x c/juros: R$ 37,00/un</p>
+    </div>
+
+    <!-- TABELA DE PREÇOS -->
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:12px">Tabela Oficial de Preços por Volume</div>
+    <table>
+      <tr>
+        <th class="th-dark">Volume</th>
+        <th class="th-dark">Custo</th>
+        <th class="th-dark">À Vista</th>
+        <th class="th-dark th-gold">2x c/juros</th>
+        <th class="th-dark th-gold">3x c/juros</th>
+        <th class="th-dark th-gold">Ganho extra</th>
+      </tr>
+      <tr><td>10 un.</td><td class="td-red">R$ 200</td><td class="td-blue">R$ 320<span class="small">lucro: R$ 120</span></td><td class="td-amber">R$ 350<span class="small">R$ 17,50/vez</span></td><td class="td-green">R$ 370<span class="small">R$ 12,33/vez</span></td><td class="td-green">+R$ 30</td></tr>
+      <tr><td>20 un.</td><td class="td-red">R$ 400</td><td class="td-blue">R$ 640<span class="small">lucro: R$ 240</span></td><td class="td-amber">R$ 700<span class="small">R$ 35,00/vez</span></td><td class="td-green">R$ 740<span class="small">R$ 24,67/vez</span></td><td class="td-green">+R$ 60</td></tr>
+      <tr><td>30 un.</td><td class="td-red">R$ 600</td><td class="td-blue">R$ 960<span class="small">lucro: R$ 360</span></td><td class="td-amber">R$ 1.050<span class="small">R$ 52,50/vez</span></td><td class="td-green">R$ 1.110<span class="small">R$ 37,00/vez</span></td><td class="td-green">+R$ 90</td></tr>
+      <tr><td>50 un.</td><td class="td-red">R$ 1.000</td><td class="td-blue">R$ 1.600<span class="small">lucro: R$ 600</span></td><td class="td-amber">R$ 1.750<span class="small">R$ 87,50/vez</span></td><td class="td-green">R$ 1.850<span class="small">R$ 61,67/vez</span></td><td class="td-green">+R$ 150</td></tr>
+      <tr><td>100 un.</td><td class="td-red">R$ 2.000</td><td class="td-blue">R$ 3.200<span class="small">lucro: R$ 1.200</span></td><td class="td-amber">R$ 3.500<span class="small">R$ 175,00/vez</span></td><td class="td-green">R$ 3.700<span class="small">R$ 123,33/vez</span></td><td class="td-green">+R$ 300</td></tr>
+    </table>
+    <p style="font-size:10px;color:var(--gray);font-style:italic;margin-bottom:20px">* 2x sem juros: exclusivo para parceiros premium (5ª+ compra ou 100+ unidades acumuladas)</p>
+
+    <!-- CENÁRIOS 30 UNIDADES -->
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:12px">Comparativo de Cenários — 30 Unidades</div>
+    <div class="cen-grid">
+      <div class="cen-card blue">
+        <div class="cen-label">A — À Vista</div>
+        <div class="cen-price">R$ 32,00/un</div>
+        <div class="cen-lucro">R$ 360</div>
+        <div class="cen-mg">60% de margem</div>
+        <div class="cen-bar"><div class="cen-bar-fill" style="width:71%"></div></div>
+        <div class="cen-prazo">Recebimento imediato (PIX)</div>
+      </div>
+      <div class="cen-card amber">
+        <div class="cen-label">B — 2x c/juros</div>
+        <div class="cen-price">R$ 35,00/un</div>
+        <div class="cen-lucro">R$ 450</div>
+        <div class="cen-mg">75% de margem</div>
+        <div class="cen-bar"><div class="cen-bar-fill" style="width:88%"></div></div>
+        <div class="cen-extra">+R$ 90 vs à vista</div>
+        <div class="cen-prazo">R$ 525 agora + R$ 525 em 30d</div>
+      </div>
+      <div class="cen-card green">
+        <div class="cen-label">C — 3x c/juros</div>
+        <div class="cen-price">R$ 37,00/un</div>
+        <div class="cen-lucro">R$ 510</div>
+        <div class="cen-mg">85% de margem</div>
+        <div class="cen-bar"><div class="cen-bar-fill" style="width:100%"></div></div>
+        <div class="cen-extra">+R$ 150 vs à vista</div>
+        <div class="cen-prazo">R$ 123,33 x 3 meses</div>
+      </div>
+    </div>
+
+    <!-- COMPARATIVO MARGEM BAIXA -->
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:12px">Por que NÃO baixar a margem</div>
+    <div class="info-box red" style="margin-bottom:10px">
+      <strong>❌ Margem baixa (15%)</strong>
+      <p>30 un. a R$ 23,00 = R$ 90 de lucro. Perde R$ 270 vs preço padrão. Para compensar via aplicação, precisaria de 45% de rendimento no mesmo período — inexistente.</p>
+    </div>
+    <div class="info-box amber" style="margin-bottom:10px">
+      <strong>😐 CDI / Poupança</strong>
+      <p>R$ 600 rendendo ~1%/mês = R$ 6,00. Não compensa abrir mão de R$ 270 de margem para ganhar R$ 6,00 de juros.</p>
+    </div>
+    <div class="info-box green" style="margin-bottom:20px">
+      <strong>✅ Parcelado com juros (modelo correto)</strong>
+      <p>30 un. a R$ 32 à vista = R$ 360 de lucro. A R$ 35 em 2x = R$ 450 (+R$ 90 extra). O juros do parcelamento JÁ é o seu retorno financeiro — e rende 15x mais que o CDI.</p>
+    </div>
+
+    <!-- SCRIPT -->
+    <div class="dark-box">
+      <div class="title">💬 Script para oferecer ao representante</div>
+      <div class="quote">"São R$ 32,00 à vista no PIX ou R$ 35,00 em 2x — R$ 17,50 agora e R$ 17,50 daqui 30 dias. Como você prefere?"</div>
+      <div class="note">À vista → dinheiro imediato para reinvestir. Parcelado → lucro 25% maior. Nos dois casos você ganha.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- REGRAS COMPLETAS -->
+    <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:4px">Regras Comerciais Completas</div>
+
+    <div class="sec-bar blue"><span>1. Preços Oficiais (v2)</span></div>
+    <ul class="items">
+      <li>À vista (PIX): R$ 32,00/un — margem de 60%</li>
+      <li>2x c/juros: R$ 35,00/un — R$ 17,50 entrada + R$ 17,50 em 30 dias</li>
+      <li>3x c/juros: R$ 37,00/un — R$ 12,33 x 3 meses</li>
+      <li>2x SEM juros: exclusivo para parceiros premium (5ª+ compra ou 100+ un.)</li>
+    </ul>
+
+    <div class="sec-bar green"><span>2. Desconto por Volume (à vista)</span></div>
+    <ul class="items">
+      <li>Até 29 un.: R$ 32,00/un · 30 a 49 un.: R$ 30,00/un · 50+ un.: R$ 28,00/un</li>
+      <li>No parcelado, desconto por volume NÃO se acumula com acréscimo de juros</li>
+    </ul>
+
+    <div class="sec-bar amber"><span>3. Regras de Revenda ao Consumidor</span></div>
+    <ul class="items">
+      <li>Preço mínimo ao consumidor: R$ 45,00/un (obrigatório)</li>
+      <li>Preço sugerido: R$ 49,00 a R$ 55,00</li>
+      <li>Venda abaixo de R$ 45,00 = suspensão imediata do fornecimento</li>
+    </ul>
+
+    <div class="sec-bar brown"><span>4. Pagamento e Entrega</span></div>
+    <ul class="items">
+      <li>Pedido mínimo inicial: 20 unidades · Reposição mínima: 10 unidades</li>
+      <li>No parcelado: entrega após confirmação da entrada (1ª parcela)</li>
+      <li>Entrega pessoal em até 48h após confirmação do pagamento</li>
+    </ul>
+
+    <div class="sec-bar purple"><span>5. Fidelidade</span></div>
+    <ul class="items">
+      <li>3ª compra: R$ 30,00/un à vista</li>
+      <li>5ª compra ou 100+ un. acumuladas: R$ 28,00/un + 2x sem juros</li>
+      <li>Parceiro premium: acesso antecipado a lançamentos e prioridade na entrega</li>
+    </ul>
+
+    <div class="sec-bar red"><span>6. Consignação (a partir da 2ª compra)</span></div>
+    <ul class="items red">
+      <li>Limite inicial: 15 unidades · Prazo: 30 dias · Paga só o que vendeu</li>
+      <li>Devolução: produto sem uso, embalagem intacta, até 7 dias após vencimento</li>
+      <li>Atraso: multa R$ 5,00/un + 1% juros ao mês</li>
+      <li>2 inadimplências: encerramento definitivo da consignação</li>
+    </ul>
+
+    <!-- RECIBO -->
+    <div class="recibo">
+      <strong>📋 Recibo / Confirmação de Pedido</strong>
+      <div class="linha">Representante: _________________________________ Data: ___/___/______</div>
+      <div class="linha">Qtd.: ______ un. &nbsp;&nbsp; Modalidade: ( ) À vista &nbsp; ( ) 2x &nbsp; ( ) 3x &nbsp;&nbsp; Valor total: R$ __________</div>
+      <div class="linha">1ª parcela: R$ __________ &nbsp;&nbsp; 2ª: R$ __________ &nbsp;&nbsp; 3ª: R$ __________</div>
+      <div class="linha">Assinatura/WA: _________________________ &nbsp;&nbsp; Entrega: ___/___/______</div>
+    </div>
+
+  </div>
+
+  <div class="gold-line"></div>
+  <div class="page-footer">
+    <span>Essência Miniature Collection &nbsp;·&nbsp; Política Comercial v2 &nbsp;·&nbsp; Documento Interno &nbsp;·&nbsp; 2025</span>
+  </div>
+
+</div>
+</body>
+</html>
